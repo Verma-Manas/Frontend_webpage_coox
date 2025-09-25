@@ -1,0 +1,95 @@
+.celebration-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5% 12%;
+  min-height: 90vh;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, #ffe259, #ffa751);
+  background-size: 150% 150%;
+  animation: bgCelebrationMove 15s ease infinite;
+}
+
+@keyframes bgCelebrationMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.celebration-text-box {
+  max-width: 800px;
+  text-align: center;
+  margin-bottom: 30px;
+  opacity: 0;
+  transform: translateY(-50px);
+  transition: all 1.8s ease;
+  z-index: 2;
+}
+
+.celebration-section.celebration-animate .celebration-text-box {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.celebration-text-box h2 {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.celebration-text-box p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #fff;
+}
+
+.celebration-image {
+  width: 100%;
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(100px) scale(0.95);
+  transition: all 2s ease;
+  z-index: 2;
+}
+
+.celebration-section.celebration-animate .celebration-image {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0) scale(1);
+}
+
+/* Ripple click effect */
+.celebration-ripple-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.celebration-ripple {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: celebrationRippleEffect 1s ease-out forwards;
+}
+
+@keyframes celebrationRippleEffect {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(8);
+    opacity: 0;
+  }
+}

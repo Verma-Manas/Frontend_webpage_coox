@@ -1,0 +1,30 @@
+/* src/App.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f8f9fa;
+}
+
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+h1 {
+  padding: 30px;
+}
+/* index.css or App.css */
+body, html, #root {
+  background-color: white !important;
+  color: black;
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}

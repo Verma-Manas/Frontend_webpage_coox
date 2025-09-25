@@ -1,0 +1,71 @@
+/* src/components/navbar.css */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff; /* White background */
+  padding: 15px 30px;
+  font-family: 'Segoe UI', sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  width: 100%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ECD032; /* Yellow logo */
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.phone {
+  font-size: 0.95rem;
+  color: #000000;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #000000; /* Default black */
+  font-size: 1rem;
+  font-weight: 500;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #ECD032; /* Yellow on hover */
+  border-bottom: 2px solid #ECD032;
+}
+
+.profile-btn {
+  padding: 6px 12px;
+  border: 2px solid #000000;
+  border-radius: 6px;
+  color: #000000;
+  background-color: transparent;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+.profile-btn:hover {
+  background-color: #000000;
+  color: #ECD032;
+}

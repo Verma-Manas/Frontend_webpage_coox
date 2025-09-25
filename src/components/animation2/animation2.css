@@ -1,0 +1,96 @@
+.animation-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5% 12%;
+  min-height: 80vh;
+  overflow: hidden;
+  flex-wrap: wrap;
+  position: relative;
+  background: linear-gradient(135deg, #ffe259, #ffa751); /* fun yellow-orange gradient */
+  background-size: 150% 150%;
+  animation: bgMove 15s ease infinite;
+}
+
+/* Optional animated background motion */
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.chef-image {
+  width: 40%;
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateX(150px) scale(0.9);
+  transition: all 2s ease;
+  z-index: 2;
+}
+
+.text-box {
+  max-width: 45%;
+  opacity: 0;
+  transform: translateX(-150px);
+  transition: all 2s ease;
+  z-index: 2;
+}
+
+.animation-section.animate .chef-image {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+  filter: blur(0);
+}
+
+.animation-section.animate .text-box {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* === Text Styling === */
+.text-box h2 {
+  font-size: 2.7rem;
+  margin-bottom: 25px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.text-box p {
+  font-size: 1.15rem;
+  color: #ffffff;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+/* Ripple container */
+.ripple-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Allow clicks to pass through */
+  overflow: hidden;
+  z-index: 1;
+}
+
+.ripple {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: rippleEffect 1s ease-out forwards;
+}
+
+@keyframes rippleEffect {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(8);
+    opacity: 0;
+  }
+}
